@@ -1,0 +1,50 @@
+{
+  "id": "ar5a2au6",
+  "title": "Milan Feedback",
+  "description": "Einen Fehler entdeckt? Oder hast du einen Verbesserungsvorschlag? Hier freuen wir uns über dein Feedback!",
+  "closed": false,
+  "createdAt": "2026-12-03T16:40:29.610Z",
+  "fields": [
+    {
+      "id": "ayb52g",
+      "type": "select",
+      "label": "Was möchtest du melden?",
+      "required": true,
+      "maxLength": 500,
+      "options": [
+        "Technischer Fehler",
+        "Allgemeiner Verbesserungsvorschlag",
+        "Idee für eine neue Funktion"
+      ]
+    },
+    {
+      "id": "cygk7u",
+      "type": "text",
+      "label": "Worum geht es?",
+      "required": true,
+      "maxLength": 200,
+      "options": []
+    },
+    {
+      "id": "fp6uvm",
+      "type": "textarea",
+      "label": "Bitte beschreibe möglichst ausführlich dein Anliegen.",
+      "required": true,
+      "maxLength": 1000,
+      "options": []
+    },
+    {
+      "id": "zh43dw",
+      "type": "text",
+      "label": "Nur bei Fehlermeldungen: was brauchen wir, um den Fehler zu reproduzieren?",
+      "required": false,
+      "maxLength": 500,
+      "options": []
+    },
+    {
+      "id": "44aw2n",
+      "type": "static_text",
+      "text": "Vielen Dank für deine Mithilfe!\nWir lesen dein Ticket möglichst schnell. Den Bearbeitungsfortschritt kannst du im Repo verfolgen."
+    }
+  ]
+}
