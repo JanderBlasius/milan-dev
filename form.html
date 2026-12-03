@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0A2547">
 <link rel="icon" type="image/png" href="assets/milan/favicon.png">
 <link rel="apple-touch-icon" href="assets/milan/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/milan-form.css?v=1">
+<link rel="stylesheet" href="assets/milan-form.css?v=2">
 </head>
 <body>
 <div class="lg-seite" id="lg-seite">
@@ -177,7 +177,33 @@ function fieldControl(f) {
     return `<div class="field"><fieldset style="border:none;padding:0;margin:0;"><legend>${escapeHtml(f.label)}${req}</legend>
       <div class="choice-list">${opts}</div></fieldset></div>`;
   }
+  if (f.type === "rating") {
+    const faces = ratingFacesHtml(f.id);
+    return `<div class="field"><fieldset style="border:none;padding:0;margin:0;"><legend>${escapeHtml(f.label)}${req}</legend>
+      <div class="rating-list">${faces}</div></fieldset></div>`;
+  }
   return "";
+}
+
+// Smiley-Bewertung: vier Stufen, 4 = sehr zufrieden. Die Zahl steht im Ticket
+// vorn, der Text dahinter (z. B. "4 von 4 – sehr zufrieden").
+const RATING_STEPS = [
+  { value: "1", text: "gar nicht zufrieden", color: "#C62828", feature: "#FFFFFF", mouth: "M14 37 Q24 24 34 37" },
+  { value: "2", text: "eher unzufrieden",    color: "#F08A24", feature: "#16202E", mouth: "M16 34 Q24 29 32 34" },
+  { value: "3", text: "zufrieden",           color: "#9BC53D", feature: "#16202E", mouth: "M16 30 Q24 35 32 30" },
+  { value: "4", text: "sehr zufrieden",      color: "#2E9E5B", feature: "#16202E", mouth: "M14 28 Q24 40 34 28" },
+];
+function ratingFacesHtml(id) {
+  return RATING_STEPS.map(s => `
+    <label>
+      <input type="radio" name="${id}" value="${s.value}">
+      <svg class="rating-face" viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="${s.color}"/>
+        <circle cx="17" cy="19" r="2.6" fill="${s.feature}"/><circle cx="31" cy="19" r="2.6" fill="${s.feature}"/>
+        <path d="${s.mouth}" fill="none" stroke="${s.feature}" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <span class="rating-text">${s.text}</span>
+    </label>`).join("");
 }
 
 function renderForm(form) {
@@ -233,6 +259,10 @@ function collectAnswers(form) {
     } else if (f.type === "radio") {
       const sel = document.querySelector(`input[name="${f.id}"]:checked`);
       value = sel ? sel.value : "";
+    } else if (f.type === "rating") {
+      const sel = document.querySelector(`input[name="${f.id}"]:checked`);
+      const step = sel ? RATING_STEPS.find(s => s.value === sel.value) : null;
+      value = step ? `${step.value} von 4 – ${step.text}` : "";
     } else {
       const el = document.getElementById(f.id);
       value = el ? el.value.trim() : "";
