@@ -42,6 +42,12 @@
       "options": []
     },
     {
+      "id": "r7k2mq",
+      "type": "rating",
+      "label": "Wie zufrieden bist du mit Milan derzeit?",
+      "required": false
+    },
+    {
       "id": "44aw2n",
       "type": "static_text",
       "text": "Vielen Dank für deine Mithilfe!\nWir lesen dein Ticket möglichst schnell. Den Bearbeitungsfortschritt kannst du im Repo verfolgen."
