@@ -3,20 +3,62 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Community Forms</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="assets/style.css">
+<meta name="theme-color" content="#0A2547">
+<link rel="icon" type="image/png" href="assets/milan/favicon.png">
+<link rel="apple-touch-icon" href="assets/milan/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/milan-form.css?v=1">
 </head>
 <body>
-  <div class="wrap center" style="padding-top:80px;">
-    <div class="card">
-      <h1>Community Forms</h1>
-      <p class="muted">This site hosts sign-up forms for local events. If someone shared a form link with you, open that link directly — there's nothing to see here.</p>
+<div class="lg-seite" id="lg-seite">
+  <section class="lg-marke" aria-label="Milan">
+    <div class="lg-raster" id="lg-raster" aria-hidden="true"></div>
+    <div class="lg-verlauf" aria-hidden="true"></div>
+    <img class="lg-logo lg-hoch" src="assets/milan/logo.png" alt="Milan Materialmanagement">
+    <div class="lg-claim">
+      <p class="lg-bereiche">MATERIAL · EINSÄTZE · PERSONAL</p>
+      <p class="lg-satz lg-hoch">Die Verwaltungsplattform für Hilfsorganisationen.</p>
     </div>
-  </div>
+  </section>
+  <main class="lg-formular lg-formular--mitte">
+    <div class="lg-inhalt">
+      <div class="card">
+        <h1>Community Forms</h1>
+        <p class="muted">This site hosts sign-up forms for local events. If someone shared a form link with you, open that link directly — there's nothing to see here.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<script>
+// Kachelraster der Marke (gleiche Logik wie auf der Milan-Anmeldeseite):
+// fester Pseudo-Zufall je Kachel, rund 40 % funkeln in eigenem Rhythmus.
+(() => {
+  const raster = document.getElementById("lg-raster");
+  const teile = [];
+  for (let r = 0; r < 10; r++) {
+    for (let c = 0; c < 14; c++) {
+      const i = r * 14 + c;
+      const h = (i * 2654435761) % 4294967296 / 4294967296;
+      const h2 = (i * 40503 + 17) % 997 / 997;
+      const start = 0.35 + (r + c) * 0.035;
+      const funkeln = h < 0.4
+        ? ` lg-funkelt" style="--start:${start.toFixed(3)}s;--dauer:${(5 + h2 * 9).toFixed(2)}s;--versatz:${(start + 0.4 + h * 22).toFixed(2)}s`
+        : `" style="--start:${start.toFixed(3)}s`;
+      teile.push(`<i class="lg-zelle${funkeln}"></i>`);
+    }
+  }
+  raster.innerHTML = teile.join("");
+  // Volle Aufbau-Animation nur beim ersten Aufruf je Browser-Sitzung.
+  try {
+    if (sessionStorage.getItem("milan-formular-gesehen")) document.getElementById("lg-seite").classList.add("lg-kurz");
+    sessionStorage.setItem("milan-formular-gesehen", "1");
+  } catch (e) { /* privater Modus: immer volle Animation */ }
+})();
+</script>
 </body>
 </html>
