@@ -1,4 +1,6 @@
-# Milan Materialmanagement -- Entwicklungsplattform
+# Milan Materialmanagement
+
+Milan Materialmanagement ist eine Verwaltungsplattform für Hilfsorganisationen. 
 
 ## Version 1.6.8 -- release information
 Version 1.6.8 wird am 11.12.2026 veröffentlicht. Das Update enthält:
